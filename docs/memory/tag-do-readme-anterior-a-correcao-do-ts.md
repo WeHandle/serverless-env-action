@@ -3,7 +3,7 @@ name: tag-do-readme-anterior-a-correcao-do-ts
 description: O README manda usar @v2.0.0, mas essa tag é anterior à correção do serverless.ts (v2.0.1); e a entrada tool-version só é impressa, não escolhe versão.
 type: gotcha
 status: active
-verified: 2026-12-14
+verified: 2026-12-15
 verified_commit: 1046b99558fb137b6615e1035f029433e6e7a5e3
 cue: 'Ao escrever o uses: da action num workflow, ou ao ler a versão impressa no log.'
 sources:
@@ -39,8 +39,8 @@ O README ainda mostra `uses: WeHandle/serverless-env-action@v2.0.0`. Um consumid
 em 2026-12-14 já usa `@v2.0.1`.
 
 A entrada `tool-version` (padrão `'2.0.0'` em `action.yml`) só é impressa no log por
-`run`. Quem escolhe o código que roda é a tag do `uses:`. Na `v2.0.1` o log ainda diz
-`version 2.0.0`.
+`run`. Quem escolhe o código que roda é a tag do `uses:`. Na `v2.0.1`, com o valor padrão da
+entrada, o log ainda diz `version 2.0.0`.
 
 **Por quê:** quem copia o exemplo do README com `serverless.ts` recebe o código antigo.
 E a versão impressa no log não prova qual tag rodou.

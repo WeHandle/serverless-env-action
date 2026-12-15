@@ -3,7 +3,7 @@ name: serverless-ts-environment-em-todo-objeto
 description: No serverless.ts, todo objeto com propriedade environment recebe todas as chaves do .env; chave repetida fica duplicada; environment em variável quebra sem falhar o passo.
 type: gotcha
 status: active
-verified: 2026-12-14
+verified: 2026-12-15
 verified_commit: 1046b99558fb137b6615e1035f029433e6e7a5e3
 cue: serverless.ts com environment por função, ou com environment montado numa constante.
 sources:
@@ -32,6 +32,11 @@ por chave do `.env`. Conferido no teste de 2026-12-14:
   repetição.
 - `environment: algumaConstante` (valor que não é objeto literal) dá
   `TypeError: ... properties is not iterable`, impresso no log, e o arquivo não muda.
+- Num objeto que já tem `environment`, `visit` devolve o objeto novo e não entra nos outros
+  campos dele. Um `environment` lá dentro não muda: em
+  `{ environment: {...}, functions: { f: { environment: {...} } } }`, só o de fora recebe
+  as chaves (testado em 2026-12-15). No formato comum, com `provider` e `functions` lado a
+  lado, os dois recebem.
 - Comentários e `import` são mantidos; a indentação muda (o arquivo é reimpresso por
   `ts.createPrinter`).
 

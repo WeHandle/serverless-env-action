@@ -1,7 +1,7 @@
 # ADR 0001: gravar o valor do `.env` literal no arquivo do Serverless
 
 - **Status:** proposto
-- **Data:** 2026-12-14 (registro); a decisão está no código desde o primeiro commit, `f5c77b7`, de 2024-07-26
+- **Data:** 2026-12-14 (registro); a decisão está no código desde `f5c77b7` ("first version of tool"), de 2024-07-26, o primeiro commit com código
 - **Decisores:** a confirmar com o autor dos commits iniciais (`pedrosantoswh` no `git log`)
 
 ## Contexto

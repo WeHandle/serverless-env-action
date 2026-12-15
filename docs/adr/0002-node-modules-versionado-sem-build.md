@@ -1,7 +1,7 @@
 # ADR 0002: action em JavaScript com `node_modules` versionado, sem build
 
 - **Status:** proposto
-- **Data:** 2026-12-14 (registro); `node_modules/` está no git desde o primeiro commit da ferramenta, `f5c77b7`, de 2024-07-26
+- **Data:** 2026-12-14 (registro); `node_modules/` está no git desde `f5c77b7` ("first version of tool"), de 2024-07-26, o primeiro commit com código
 - **Decisores:** a confirmar com o autor dos commits iniciais (`pedrosantoswh` no `git log`)
 
 ## Contexto

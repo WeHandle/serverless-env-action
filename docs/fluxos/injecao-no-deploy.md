@@ -22,7 +22,8 @@ GitHub roda `index.js` com o runtime de `action.yml` (`node16`). Quem cria o `.e
    por cima.
 5. **TS** (`updateServerlessTs`): `ts.createSourceFile` e percurso da AST com `visit`. Em
    todo objeto literal com propriedade `environment` cujo valor é objeto literal, acrescenta
-   uma propriedade de texto por chave do `.env`. `ts.createPrinter().printFile` gera o
+   uma propriedade de texto por chave do `.env`, e não desce mais dentro desse objeto.
+   `ts.createPrinter().printFile` gera o
    texto, que é impresso no log (`console.log(updatedTs)`) e gravado por cima.
 
 ## Saídas e efeitos

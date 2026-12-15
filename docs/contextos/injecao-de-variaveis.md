@@ -26,7 +26,7 @@ trocou a action por um script próprio por causa da perda de valor no `.env` (vi
 | `serverless.yml` tem prioridade; o `.ts` só é lido se não houver `.yml` | `run` |
 | Sem nenhum dos dois: imprime `serverless file not located!` e termina com sucesso | `run` |
 | YAML: só `provider.environment` ganha chaves (o arquivo todo é reformatado); a chave do `.env` sobrescreve a do arquivo | `updateServerlessYaml` (espalha `data.provider.environment` e depois o `.env`) |
-| TS: todo objeto com propriedade `environment` recebe todas as chaves, inclusive o `environment` de cada função | `updateServerlessTs` (`visit`) |
+| TS: todo objeto com propriedade `environment` recebe todas as chaves, inclusive o `environment` de cada função. A busca não entra nos outros campos de um objeto que já tem `environment` | `updateServerlessTs` (`visit`) |
 | TS: chave repetida não é trocada; vai de novo no fim e fica duplicada | `updateServerlessTs` (`updatedProperties`) |
 | Todo valor vira texto (`'1'` no YAML, `"1"` no TS) | o `dotenv` devolve texto; `createStringLiteral` |
 | O valor é gravado literal no arquivo, não como referência | ver [ADR 0001](../adr/0001-injetar-valor-literal-do-env.md) |

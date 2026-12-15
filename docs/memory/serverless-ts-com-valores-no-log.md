@@ -3,7 +3,7 @@ name: serverless-ts-com-valores-no-log
 description: updateServerlessTs imprime no log do job o serverless.ts reescrito, já com os valores do .env; segredo que não está registrado no GitHub aparece em claro.
 type: gotcha
 status: active
-verified: 2026-12-14
+verified: 2026-12-15
 verified_commit: 1046b99558fb137b6615e1035f029433e6e7a5e3
 cue: Projeto com serverless.ts e segredos vindos de cofre (SSM, por exemplo) para o .env.
 sources:
@@ -22,8 +22,9 @@ citations:
 
 `updateServerlessTs` monta o texto novo do `serverless.ts` com cada valor do `.env` como
 texto literal (`createStringLiteral`) e faz `console.log(updatedTs)` antes de gravar. O
-arquivo inteiro, com os valores, vai para o log do job. O caminho do YAML não imprime o
-arquivo. Esse `console.log` entrou no commit `1046b99`, o da tag `v2.0.1`.
+arquivo inteiro, com os valores, vai para o log do job. O caminho do YAML não imprime os
+valores do `.env`: só no erro de leitura o `js-yaml` mostra o arquivo original, de antes da
+injeção (testado em 2026-12-15). Esse `console.log` entrou no commit `1046b99`, o da tag `v2.0.1`.
 
 O GitHub só esconde no log valores registrados como segredo do repositório ou marcados
 com `add-mask` (deduzido do funcionamento do GitHub Actions; a action não chama
