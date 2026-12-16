@@ -21,13 +21,17 @@ O CI/CD main.yml chama o código dessa tool que em sequencia percorre o arquivo 
 
 Para usar ele basta acrescentar o seguinte comando no CI/CD do github "main.yml"
 
-```
-
+```yaml
 - name: ServelessEnv Tool
-
-uses: WeHandle/serverless-env-action@v2.0.0
-
+  uses: WeHandle/serverless-env-action@v2.0.0
 ```
+
+  
+
+## **Documentação**
+
+Visão geral, arquitetura, fluxo, glossário, armadilhas e decisões em [docs/index.md](docs/index.md).
+Antes de usar com `serverless.ts`, leia [docs/memory/tag-do-readme-anterior-a-correcao-do-ts.md](docs/memory/tag-do-readme-anterior-a-correcao-do-ts.md).
 
   
 
